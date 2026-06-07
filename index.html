@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老陈 · 但行好事</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;900&family=Ma+Shan+Zheng&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1ea;
+    --paper-deep:#ebe6db;
+    --ink:#23211c;
+    --ink-soft:#54504526;
+    --ink-mute:#6f6a5c;
+    --seal:#b13b2e;
+    --seal-deep:#9a3024;
+    --gold:#a98c4b;
+    --line:#d9d3c4;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  html{scroll-behavior:smooth}
+
+  body{
+    font-family:"Noto Serif SC",serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.8;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* paper grain overlay */
+  body::after{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;z-index:0;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- layered ink-wash atmosphere ---------- */
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+
+  /* 氤氲 · 常转不息的水墨雾气 —— 始终缓缓流动（动） */
+  .mist{
+    position:fixed;inset:-32%;z-index:0;pointer-events:none;
+    mix-blend-mode:multiply;will-change:transform;
+    background:
+      radial-gradient(38% 46% at 28% 32%,rgba(177,59,46,.11),transparent 70%),
+      radial-gradient(44% 52% at 72% 64%,rgba(42,40,33,.12),transparent 70%),
+      radial-gradient(34% 40% at 58% 22%,rgba(169,140,75,.09),transparent 70%);
+    animation:swirl 72s linear infinite;
+  }
+  .mist.m2{
+    inset:-42%;opacity:.75;
+    background:
+      radial-gradient(40% 48% at 66% 30%,rgba(42,40,33,.09),transparent 72%),
+      radial-gradient(36% 44% at 30% 70%,rgba(177,59,46,.08),transparent 72%);
+    animation:swirlR 104s linear infinite;
+  }
+  @keyframes swirl{to{transform:rotate(360deg)}}
+  @keyframes swirlR{to{transform:rotate(-360deg)}}
+
+  /* drifting ink-wash blobs (水墨晕染) —— 缓缓游走不息 */
+  .blob{
+    position:absolute;border-radius:50%;
+    filter:blur(60px);opacity:.5;mix-blend-mode:multiply;
+    will-change:transform;
+  }
+  .blob.b1{width:46vw;height:46vw;top:-14vw;right:-10vw;
+    background:radial-gradient(circle at 30% 30%,rgba(177,59,46,.22),transparent 65%);
+    animation:drift1 30s ease-in-out infinite;}
+  .blob.b2{width:52vw;height:52vw;bottom:-22vw;left:-16vw;
+    background:radial-gradient(circle at 60% 40%,rgba(42,40,33,.20),transparent 65%);
+    animation:drift2 38s ease-in-out infinite;}
+  .blob.b3{width:34vw;height:34vw;top:38%;left:42%;
+    background:radial-gradient(circle at 50% 50%,rgba(169,140,75,.16),transparent 60%);
+    animation:drift3 46s ease-in-out infinite;}
+
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(-4vw,5vh) scale(1.07)}50%{transform:translate(3vw,8vh) scale(1.14)}75%{transform:translate(-6vw,3vh) scale(1.05)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(5vw,-3vh) scale(1.06)}50%{transform:translate(8vw,-6vh) scale(1.12)}75%{transform:translate(3vw,-2vh) scale(1.04)}}
+  @keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-5vw,-4vh) scale(.9)}66%{transform:translate(5vw,4vh) scale(1.08)}}
+
+  /* 圆相 · 生灭不二 —— 自空成相、成而复空，色空相生、周行不殆（飞白笔触，淡而不突兀） */
+  .enso{
+    position:fixed;z-index:0;pointer-events:none;
+    top:50%;left:50%;width:min(80vmin,740px);height:min(80vmin,740px);
+    transform:translate(-50%,-47%);
+  }
+  .enso .spin{width:100%;height:100%;transform-origin:50% 50%}
+  .enso svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 50%}
+  .enso path{
+    fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:2200;filter:url(#brush);   /* 毛笔飞白质感，化去生硬边缘 */
+  }
+  /* 色 —— 墨笔：自空而生，成而复空，如梦幻泡影，周行不殆 */
+  .enso.ink{opacity:.09}
+  .enso.ink .spin{animation:spin 150s linear infinite}
+  .enso.ink svg{animation:breathe 18s ease-in-out infinite}
+  .enso.ink path{stroke:var(--ink);
+    animation:lifecycle 26s ease-in-out infinite;}
+  /* 空 —— 朱笔：与墨笔逆相而行，此成彼灭，有无相生，色空不二 */
+  .enso.void{opacity:.07;transform:translate(-50%,-47%) scale(.9)}
+  .enso.void .spin{animation:spinR 184s linear infinite}
+  .enso.void svg{animation:breatheR 22s ease-in-out infinite}
+  .enso.void path{stroke:var(--seal);
+    animation:lifecycle 26s ease-in-out infinite;animation-delay:-13s;}
+  /* 一念生灭：自空成色（生），驻留如如（住），复归于空（灭），循环无尽 */
+  @keyframes lifecycle{
+    0%  {stroke-dashoffset:2200}   /* 空 · 无一物 */
+    42% {stroke-dashoffset:0}      /* 色 · 一笔成相（缺口即大成若缺）*/
+    54% {stroke-dashoffset:0}      /* 如如不动 · 一念之住 */
+    100%{stroke-dashoffset:-2200}  /* 凡所有相，皆归于空 */
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spinR{to{transform:rotate(-360deg)}}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  @keyframes breatheR{0%,100%{transform:scale(1)}50%{transform:scale(.955)}}
+
+  /* 「不二」墨字 —— 极淡，呼吸于正中 */
+  .nondual{position:fixed;inset:0;z-index:0;pointer-events:none;
+    display:flex;align-items:center;justify-content:center}
+  .nondual span{
+    writing-mode:vertical-rl;
+    font-family:"Ma Shan Zheng",cursive;
+    font-size:min(34vmin,300px);line-height:.86;
+    color:var(--ink);opacity:0;letter-spacing:.02em;
+    animation:wbreathe 16s 2.4s ease-in-out infinite;
+  }
+  @keyframes wbreathe{0%,100%{opacity:.015;transform:scale(1)}50%{opacity:.042;transform:scale(1.03)}}
+
+  /* 尊重系统「减弱动态效果」—— 保留画面，停下动效 */
+  @media(prefers-reduced-motion:reduce){
+    .mist,.blob,.enso .spin,.enso svg,.nondual span{animation:none}
+    .enso path{animation:none;stroke-dashoffset:0}
+  }
+
+  /* drifting dust motes */
+  #motes{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 7vw}
+
+  /* ---------- top bar ---------- */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:34px 0 0;
+    animation:fade .9s ease both;
+  }
+  .brand{
+    display:flex;align-items:center;gap:14px;
+    font-weight:600;letter-spacing:.18em;font-size:.95rem;
+  }
+  .seal-mark{
+    width:38px;height:38px;flex:none;
+    display:grid;place-items:center;
+    background:var(--seal);color:var(--paper);
+    font-family:"Ma Shan Zheng",cursive;font-size:1.35rem;
+    border-radius:5px;
+    box-shadow:0 6px 18px rgba(154,48,36,.28);
+    transform:rotate(-3deg);
+  }
+  nav a{
+    color:var(--ink-mute);text-decoration:none;
+    margin-left:30px;font-size:.85rem;letter-spacing:.12em;
+    position:relative;transition:color .3s;
+  }
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:-5px;
+    width:0;height:1px;background:var(--seal);transition:width .35s;
+  }
+  nav a:hover{color:var(--ink)}
+  nav a:hover::after{width:100%}
+  .nav-hide{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:84vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:60px 0 40px;position:relative;
+  }
+  .vlabel{
+    position:absolute;top:54%;right:-2px;transform:translateY(-50%);
+    writing-mode:vertical-rl;
+    font-family:"Cormorant Garamond",serif;
+    letter-spacing:.5em;font-size:.78rem;color:var(--ink-mute);
+    text-transform:uppercase;opacity:.7;
+  }
+  .eyebrow{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.25rem;color:var(--seal);letter-spacing:.04em;
+    margin-bottom:18px;
+    animation:fade 1s .15s ease both;
+  }
+  .hero h1{
+    font-family:"Ma Shan Zheng",cursive;
+    font-weight:400;
+    font-size:clamp(4rem,15vw,9.5rem);
+    line-height:.95;letter-spacing:.05em;
+    margin-bottom:10px;
+    background:linear-gradient(180deg,var(--ink),#3c382f);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rise 1.1s .2s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .hero h1 .dot{color:var(--seal);-webkit-text-fill-color:var(--seal)}
+  .motto{
+    font-size:clamp(1.6rem,4.4vw,2.6rem);
+    font-weight:300;letter-spacing:.22em;
+    color:var(--ink);margin:18px 0 6px;
+    animation:rise 1.1s .35s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .motto b{font-weight:600}
+  .sub{
+    max-width:30em;color:var(--ink-mute);font-weight:300;
+    font-size:1.02rem;letter-spacing:.04em;margin-top:14px;
+    animation:fade 1.1s .55s ease both;
+  }
+  .scroll-cue{
+    margin-top:46px;display:inline-flex;align-items:center;gap:12px;
+    color:var(--ink-mute);font-size:.78rem;letter-spacing:.25em;
+    text-transform:uppercase;
+    animation:fade 1.1s .8s ease both;
+  }
+  .scroll-cue .bar{
+    width:46px;height:1px;background:var(--ink-mute);position:relative;overflow:hidden;
+  }
+  .scroll-cue .bar::after{
+    content:"";position:absolute;inset:0;width:40%;background:var(--seal);
+    animation:slide 2.4s ease-in-out infinite;
+  }
+
+  /* ---------- divider ---------- */
+  .rule{
+    display:flex;align-items:center;gap:22px;
+    margin:30px 0;color:var(--ink-mute);
+  }
+  .rule::before,.rule::after{content:"";height:1px;background:var(--line);flex:1}
+  .rule span{font-family:"Ma Shan Zheng",cursive;font-size:1.3rem;color:var(--gold)}
+
+  /* ---------- about ---------- */
+  section{padding:78px 0;position:relative}
+  .sec-head{
+    display:flex;align-items:baseline;gap:18px;margin-bottom:42px;
+  }
+  .sec-num{
+    font-family:"Cormorant Garamond",serif;font-style:italic;
+    font-size:1.4rem;color:var(--seal);
+  }
+  .sec-title{font-size:1.7rem;font-weight:500;letter-spacing:.14em}
+
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:start}
+  .about-grid p{color:#403c33;font-weight:300;font-size:1.06rem;margin-bottom:18px}
+  .about-grid p strong{font-weight:600;color:var(--ink)}
+  .tag{
+    display:inline-block;margin:4px 8px 4px 0;padding:5px 16px;
+    border:1px solid var(--line);border-radius:30px;
+    font-size:.82rem;letter-spacing:.1em;color:var(--ink-mute);background:#fbf9f4;
+  }
+
+  /* reading cards */
+  .reads{display:grid;gap:18px}
+  .read{
+    display:flex;gap:20px;align-items:center;
+    padding:22px 24px;background:#fbf9f4;
+    border:1px solid var(--line);border-radius:14px;
+    transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s;
+    position:relative;overflow:hidden;
+  }
+  .read::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:var(--seal);transform:scaleY(0);transform-origin:top;transition:transform .4s;
+  }
+  .read:hover{transform:translateX(6px);box-shadow:0 14px 30px rgba(35,33,28,.08);border-color:#cfc7b4}
+  .read:hover::before{transform:scaleY(1)}
+  .read .gz{
+    width:50px;height:50px;flex:none;border-radius:10px;
+    display:grid;place-items:center;
+    font-family:"Ma Shan Zheng",cursive;font-size:1.55rem;color:var(--paper);
+    background:linear-gradient(145deg,#3a372e,#23211c);
+  }
+  .read .meta h3{font-size:1.12rem;font-weight:500;letter-spacing:.06em}
+  .read .meta span{font-size:.82rem;color:var(--ink-mute);font-weight:300;font-style:italic;font-family:"Cormorant Garamond",serif}
+
+  /* ---------- journey strip ---------- */
+  .journey{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:10px}
+  .stat{padding:26px 0;border-top:2px solid var(--ink)}
+  .stat .k{font-family:"Cormorant Garamond",serif;font-size:2.6rem;line-height:1;color:var(--seal)}
+  .stat .v{margin-top:10px;font-size:.92rem;color:var(--ink-mute);letter-spacing:.08em}
+
+  /* ---------- footer / social ---------- */
+  footer{padding:70px 0 50px;border-top:1px solid var(--line);margin-top:30px}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px}
+  .foot-zh{font-family:"Ma Shan Zheng",cursive;font-size:2.4rem;color:var(--ink)}
+  .foot-en{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--ink-mute);margin-top:6px}
+  .socials{display:flex;gap:14px;flex-wrap:wrap}
+  .socials a{
+    width:50px;height:50px;border-radius:50%;
+    display:grid;place-items:center;text-decoration:none;
+    border:1px solid var(--line);background:#fbf9f4;color:var(--ink-mute);
+    transition:all .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .socials a:hover{background:var(--ink);color:var(--paper);transform:translateY(-5px);border-color:var(--ink)}
+  .socials svg{width:20px;height:20px}
+  .copyright{
+    margin-top:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:.8rem;color:var(--ink-mute);letter-spacing:.06em;font-weight:300;
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  @keyframes slide{0%{left:-40%}100%{left:100%}}
+
+  @media(max-width:760px){
+    nav .nav-hide{display:none}
+    .about-grid{grid-template-columns:1fr;gap:36px}
+    .journey{grid-template-columns:1fr;gap:0}
+    .stat{padding:20px 0}
+    .vlabel{display:none}
+    .foot-top{align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<!-- 毛笔飞白滤镜 brush texture（让笔触有墨韵、化去生硬） -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="brush" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.013 0.017" numOctaves="2" seed="8" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ink-wash atmosphere -->
+<div class="mist"></div>
+<div class="mist m2"></div>
+<div class="bg">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<!-- 「不二」墨字 watermark -->
+<div class="nondual"><span>不二</span></div>
+
+<!-- 圆相 · 生灭不二 —— 墨（色）成则朱（空）灭，成住坏空，循环不息 -->
+<div class="enso ink"><div class="spin">
+  <svg viewBox="0 0 800 800">
+    <path d="M566 196
+      C 642 262, 676 372, 648 470
+      C 618 576, 514 648, 402 654
+      C 286 660, 178 600, 138 498
+      C 96 392, 132 268, 226 198
+      C 320 130, 452 124, 548 178
+      C 572 191, 596 208, 612 226"/>
+  </svg>
+</div></div>
+<div class="enso void"><div class="spin">
+  <svg viewBox="0 0 800 800">
+    <path d="M234 604
+      C 158 538, 124 428, 152 330
+      C 182 224, 286 152, 398 146
+      C 514 140, 622 200, 662 302
+      C 704 408, 668 532, 574 602
+      C 480 670, 348 676, 252 622
+      C 228 609, 204 592, 188 574"/>
+  </svg>
+</div></div>
+
+<!-- drifting dust motes -->
+<canvas id="motes"></canvas>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="seal-mark">陈</div>
+      <span>老陈 · LAOCHEN</span>
+    </div>
+    <nav>
+      <a href="#about">关于</a>
+      <a href="#reading" class="nav-hide">书单</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="vlabel">A Beginner's Mind</span>
+    <p class="eyebrow">Hello, 我是</p>
+    <h1>老陈<span class="dot">.</span></h1>
+    <p class="motto"><b>但行好事</b>，莫问前程</p>
+    <p class="sub">一个刚刚起步学编程的人。代码会成、会坏，一如世间万象皆是无常——慢一点没关系，写好当下这一笔，便是修行。</p>
+    <span class="scroll-cue">向下 <span class="bar"></span></span>
+  </div>
+
+  <div class="rule"><span>一</span></div>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">关于我</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>我是<strong>老陈</strong>，正在学习编程的路上蹒跚起步。比起结果，我更在意一步一步走过的过程——<strong>但行好事，莫问前程</strong>。</p>
+        <p>我相信心安即是归处。代码会报错，人生有起落，万事皆有成住坏空——可只要心向着善，便无须执着于一时的得失。我爱在《金刚经》《道德经》里寻一份从容：<strong>应无所住</strong>，而后坦然面对屏幕上的每一个 bug。</p>
+        <div style="margin-top:24px">
+          <span class="tag">初学编程</span>
+          <span class="tag">东方哲学</span>
+          <span class="tag">向善而行</span>
+          <span class="tag">慢即是快</span>
+        </div>
+      </div>
+      <div class="reads" id="reading">
+        <div class="read"><div class="gz">金</div><div class="meta"><h3>《金刚经》</h3><span>应无所住，而生其心</span></div></div>
+        <div class="read"><div class="gz">道</div><div class="meta"><h3>《道德经》</h3><span>上善若水，水善利万物</span></div></div>
+        <div class="read"><div class="gz">凡</div><div class="meta"><h3>《了凡四训》</h3><span>命由我作，福自己求</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="reveal" style="padding-top:30px">
+    <div class="journey">
+      <div class="stat"><div class="k">Day&nbsp;1</div><div class="v">千里之行，始于足下</div></div>
+      <div class="stat"><div class="k">∞</div><div class="v">周行而不殆，学无止境</div></div>
+      <div class="stat"><div class="k">善</div><div class="v">日行一善，心安一分</div></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="reveal">
+    <div class="foot-top">
+      <div>
+        <div class="foot-zh">莫问前程</div>
+        <div class="foot-en">Do good, ask not what lies ahead.</div>
+      </div>
+      <div class="socials">
+        <!-- placeholders -->
+        <a href="#" aria-label="微信" title="微信"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 4C4.9 4 2 6.5 2 9.6c0 1.7.9 3.2 2.4 4.2L3.7 16l2.3-1.2c.8.2 1.6.3 2.5.3h.5a4.7 4.7 0 0 1-.2-1.4c0-2.9 2.8-5.2 6.3-5.2h.6C15.3 5.9 12.2 4 8.5 4Zm-2.4 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm4.9 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8ZM22 13.6c0-2.6-2.5-4.7-5.6-4.7s-5.6 2.1-5.6 4.7 2.5 4.7 5.6 4.7c.7 0 1.3-.1 1.9-.3L20 19l-.5-1.4c1.5-.9 2.5-2.3 2.5-4Zm-7.4-1.3a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm3.7 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/></svg></a>
+        <a href="#" aria-label="微博" title="微博"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.1 12.3c-2.9-.3-5.4.9-5.6 2.7-.2 1.8 2 3.5 4.9 3.8 2.9.3 5.4-.9 5.6-2.7.2-1.8-2-3.5-4.9-3.8Zm-1.3 4.9c-1.4.2-2.6-.4-2.7-1.2-.1-.8.9-1.6 2.3-1.8 1.4-.2 2.6.4 2.7 1.2.1.8-.9 1.6-2.3 1.8Zm9.4-9.1c-.4-.1-.7-.2-.5-.7.4-1 .5-1.9 0-2.5-.9-1.2-3.4-.6-5.3.1 0 0-.6.2-.4-.3.3-1-.1-1.7-.4-2-.9-.9-3.2 0-5.2 2C-.7 6.6-.7 8.5.1 8.5c.4 0 1.6-1.1 2.8-2 1.6-1.2 2.7-.9 2.5-.1 0 .2-2.9 7.3-2.9 7.3-.4 1 .2 1.1.6.5.3-.4 4.6-5.9 7.6-7.3 1.1-.5 2.4-.6 2.9.1.3.4.2 1-.2 1.6-.2.3 0 .5.3.4 2.1-.8 3-1.4 2.5-1.6ZM21 9.7c-.7-.8-1.7-1-2.7-.8-.4.1-.6.5-.5.8.1.4.5.6.8.5.5-.1 1 0 1.3.4.3.4.3.9.1 1.3-.2.3 0 .7.4.8.4.1.7-.1.8-.4.4-1 .3-2-.2-2.6Zm2.4-2.2C22 6 20 5.5 18.2 5.9c-.5.1-.7.6-.6 1 .1.5.6.7 1 .6 1.2-.3 2.6 0 3.5 1.1.9 1 1.1 2.4.7 3.6-.2.5.1.9.5 1 .5.2.9-.1 1-.5.7-1.8.3-3.9-1-5.2Z"/></svg></a>
+        <a href="#" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+        <a href="#" aria-label="邮箱" title="邮箱"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 老陈 · 但行好事，莫问前程</span>
+      <span>Made with 心 &amp; Code</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* drifting dust motes — 缓缓上浮的微尘 */
+  (function(){
+    const c=document.getElementById('motes'),x=c.getContext('2d');
+    let w,h,parts,raf;
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function size(){
+      w=c.width=innerWidth*devicePixelRatio;
+      h=c.height=innerHeight*devicePixelRatio;
+      c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+      const n=Math.min(46,Math.round(innerWidth/26));
+      parts=Array.from({length:n},()=>seed());
+    }
+    function seed(reset){
+      // 来去不二：约半数上升、半数下沉，彼此交错，去来无别
+      const rising=Math.random()<.5;
+      let y;
+      if(reset){ y=rising? h+Math.random()*40 : -Math.random()*40-10; }
+      else{ y=Math.random()*h; }
+      return{
+        x:Math.random()*w,
+        y,
+        dir:rising?-1:1,
+        r:(Math.random()*2.2+.6)*devicePixelRatio,
+        sp:(Math.random()*.25+.08)*devicePixelRatio,
+        dr:(Math.random()-.5)*.25*devicePixelRatio,
+        a:Math.random()*.35+.08,
+        ph:Math.random()*Math.PI*2,
+        gold:Math.random()<.25
+      };
+    }
+    function draw(){
+      x.clearRect(0,0,w,h);
+      for(const p of parts){
+        p.y+=p.sp*p.dir;
+        p.ph+=.01;
+        p.x+=p.dr+Math.sin(p.ph)*.3*devicePixelRatio;
+        if((p.dir<0&&p.y<-10)||(p.dir>0&&p.y>h+10)){Object.assign(p,seed(true))}
+        x.beginPath();
+        x.arc(p.x,p.y,p.r,0,Math.PI*2);
+        x.fillStyle=p.gold?`rgba(169,140,75,${p.a})`:`rgba(60,56,46,${p.a})`;
+        x.fill();
+      }
+      raf=requestAnimationFrame(draw);
+    }
+    size();
+    if(!reduce){draw()}
+    else{x.clearRect(0,0,w,h)}
+    let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{cancelAnimationFrame(raf);size();if(!reduce)draw();},200)});
+  })();
+</script>
+</body>
+</html>
