@@ -132,6 +132,19 @@
   }
   @keyframes wbreathe{0%,100%{opacity:.015;transform:scale(1)}50%{opacity:.042;transform:scale(1.03)}}
 
+  /* 复制提示 toast */
+  .toast{
+    position:fixed;left:50%;bottom:42px;
+    transform:translateX(-50%) translateY(16px);
+    background:var(--ink);color:var(--paper);
+    padding:11px 22px;border-radius:30px;
+    font-size:.86rem;letter-spacing:.05em;
+    opacity:0;pointer-events:none;z-index:60;
+    box-shadow:0 12px 32px rgba(35,33,28,.28);
+    transition:opacity .35s,transform .35s;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
   /* 尊重系统「减弱动态效果」—— 保留画面，停下动效 */
   @media(prefers-reduced-motion:reduce){
     .mist,.blob,.enso .spin,.enso svg,.nondual span{animation:none}
@@ -445,11 +458,10 @@
         <div class="foot-en">Do good, ask not what lies ahead.</div>
       </div>
       <div class="socials">
-        <!-- placeholders -->
-        <a href="#" aria-label="微信" title="微信"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 4C4.9 4 2 6.5 2 9.6c0 1.7.9 3.2 2.4 4.2L3.7 16l2.3-1.2c.8.2 1.6.3 2.5.3h.5a4.7 4.7 0 0 1-.2-1.4c0-2.9 2.8-5.2 6.3-5.2h.6C15.3 5.9 12.2 4 8.5 4Zm-2.4 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm4.9 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8ZM22 13.6c0-2.6-2.5-4.7-5.6-4.7s-5.6 2.1-5.6 4.7 2.5 4.7 5.6 4.7c.7 0 1.3-.1 1.9-.3L20 19l-.5-1.4c1.5-.9 2.5-2.3 2.5-4Zm-7.4-1.3a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm3.7 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/></svg></a>
-        <a href="#" aria-label="微博" title="微博"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.1 12.3c-2.9-.3-5.4.9-5.6 2.7-.2 1.8 2 3.5 4.9 3.8 2.9.3 5.4-.9 5.6-2.7.2-1.8-2-3.5-4.9-3.8Zm-1.3 4.9c-1.4.2-2.6-.4-2.7-1.2-.1-.8.9-1.6 2.3-1.8 1.4-.2 2.6.4 2.7 1.2.1.8-.9 1.6-2.3 1.8Zm9.4-9.1c-.4-.1-.7-.2-.5-.7.4-1 .5-1.9 0-2.5-.9-1.2-3.4-.6-5.3.1 0 0-.6.2-.4-.3.3-1-.1-1.7-.4-2-.9-.9-3.2 0-5.2 2C-.7 6.6-.7 8.5.1 8.5c.4 0 1.6-1.1 2.8-2 1.6-1.2 2.7-.9 2.5-.1 0 .2-2.9 7.3-2.9 7.3-.4 1 .2 1.1.6.5.3-.4 4.6-5.9 7.6-7.3 1.1-.5 2.4-.6 2.9.1.3.4.2 1-.2 1.6-.2.3 0 .5.3.4 2.1-.8 3-1.4 2.5-1.6ZM21 9.7c-.7-.8-1.7-1-2.7-.8-.4.1-.6.5-.5.8.1.4.5.6.8.5.5-.1 1 0 1.3.4.3.4.3.9.1 1.3-.2.3 0 .7.4.8.4.1.7-.1.8-.4.4-1 .3-2-.2-2.6Zm2.4-2.2C22 6 20 5.5 18.2 5.9c-.5.1-.7.6-.6 1 .1.5.6.7 1 .6 1.2-.3 2.6 0 3.5 1.1.9 1 1.1 2.4.7 3.6-.2.5.1.9.5 1 .5.2.9-.1 1-.5.7-1.8.3-3.9-1-5.2Z"/></svg></a>
-        <a href="#" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
-        <a href="#" aria-label="邮箱" title="邮箱"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <a href="#" class="wx" data-wx="18231283139" aria-label="微信" title="微信号 18231283139（点击复制）"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 4C4.9 4 2 6.5 2 9.6c0 1.7.9 3.2 2.4 4.2L3.7 16l2.3-1.2c.8.2 1.6.3 2.5.3h.5a4.7 4.7 0 0 1-.2-1.4c0-2.9 2.8-5.2 6.3-5.2h.6C15.3 5.9 12.2 4 8.5 4Zm-2.4 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm4.9 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8ZM22 13.6c0-2.6-2.5-4.7-5.6-4.7s-5.6 2.1-5.6 4.7 2.5 4.7 5.6 4.7c.7 0 1.3-.1 1.9-.3L20 19l-.5-1.4c1.5-.9 2.5-2.3 2.5-4Zm-7.4-1.3a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Zm3.7 0a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/></svg></a>
+        <a href="#" aria-label="微博" title="微博（待补充链接）"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.1 12.3c-2.9-.3-5.4.9-5.6 2.7-.2 1.8 2 3.5 4.9 3.8 2.9.3 5.4-.9 5.6-2.7.2-1.8-2-3.5-4.9-3.8Zm-1.3 4.9c-1.4.2-2.6-.4-2.7-1.2-.1-.8.9-1.6 2.3-1.8 1.4-.2 2.6.4 2.7 1.2.1.8-.9 1.6-2.3 1.8Zm9.4-9.1c-.4-.1-.7-.2-.5-.7.4-1 .5-1.9 0-2.5-.9-1.2-3.4-.6-5.3.1 0 0-.6.2-.4-.3.3-1-.1-1.7-.4-2-.9-.9-3.2 0-5.2 2C-.7 6.6-.7 8.5.1 8.5c.4 0 1.6-1.1 2.8-2 1.6-1.2 2.7-.9 2.5-.1 0 .2-2.9 7.3-2.9 7.3-.4 1 .2 1.1.6.5.3-.4 4.6-5.9 7.6-7.3 1.1-.5 2.4-.6 2.9.1.3.4.2 1-.2 1.6-.2.3 0 .5.3.4 2.1-.8 3-1.4 2.5-1.6ZM21 9.7c-.7-.8-1.7-1-2.7-.8-.4.1-.6.5-.5.8.1.4.5.6.8.5.5-.1 1 0 1.3.4.3.4.3.9.1 1.3-.2.3 0 .7.4.8.4.1.7-.1.8-.4.4-1 .3-2-.2-2.6Zm2.4-2.2C22 6 20 5.5 18.2 5.9c-.5.1-.7.6-.6 1 .1.5.6.7 1 .6 1.2-.3 2.6 0 3.5 1.1.9 1 1.1 2.4.7 3.6-.2.5.1.9.5 1 .5.2.9-.1 1-.5.7-1.8.3-3.9-1-5.2Z"/></svg></a>
+        <a href="https://github.com/ChenYangSheng1988" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+        <a href="mailto:chenyangsheng01@gmail.com" aria-label="邮箱" title="chenyangsheng01@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
       </div>
     </div>
     <div class="copyright">
@@ -460,7 +472,27 @@
 
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
+  /* 点击微信图标：复制微信号并提示 */
+  (function(){
+    const wx=document.querySelector('.wx'),toast=document.getElementById('toast');
+    let t;
+    function show(msg){
+      if(!toast)return;
+      toast.textContent=msg;toast.classList.add('show');
+      clearTimeout(t);t=setTimeout(()=>toast.classList.remove('show'),2600);
+    }
+    if(wx)wx.addEventListener('click',e=>{
+      e.preventDefault();
+      const num=wx.dataset.wx;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(num).then(()=>show('微信号已复制：'+num)).catch(()=>show('微信号：'+num));
+      }else{show('微信号：'+num)}
+    });
+  })();
+
   const io=new IntersectionObserver((es)=>{
     es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
   },{threshold:.12});
